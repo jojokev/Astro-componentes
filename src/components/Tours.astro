@@ -1,290 +1,313 @@
 ---
 interface Tour {
-  image:    string;
-  alt:      string;
-  badge:    string;
+  image: string;
+  alt: string;
+  badge: string;
   category: string;
-  capacity: string;
+  groupSize: string;
   duration: string;
-  name:     string;
+  name: string;
   location: string;
-  price:    string;
-  href:     string;
+  description: string;
+  price: string;
+  href: string;
 }
 
 const tours: Tour[] = [
   {
-    image:    "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=600&q=80",
-    alt:      "Lima City Tour",
-    badge:    "Cultural",
+    image: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=80",
+    alt: "City tour en Lima",
+    badge: "Cultural",
     category: "cultural",
-    capacity: "máx. 12",
+    groupSize: "Max. 12 personas",
     duration: "4 horas",
-    name:     "Lima City & Tour Full Day",
-    location: "Centro Histórico, Museo del Banco Central de Reserva",
-    price:    "550",
-    href:     "#",
+    name: "Lima City Experience",
+    location: "Centro Historico, Barranco y miradores costeros",
+    description: "Recorre arte, historia republicana y gastronomia local en una ruta guiada de ritmo comodo.",
+    price: "550",
+    href: "#",
   },
   {
-    image:    "https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80",
-    alt:      "Machu Picchu",
-    badge:    "Historia",
+    image: "https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=900&q=80",
+    alt: "Machu Picchu al amanecer",
+    badge: "Historia",
     category: "historia",
-    capacity: "máx. 8",
-    duration: "2 días",
-    name:     "Machu Picchu Clásico",
-    location: "Cusco, Aguas Calientes, Ciudadela Inca",
-    price:    "890",
-    href:     "#",
+    groupSize: "Max. 8 personas",
+    duration: "2 dias",
+    name: "Machu Picchu Clasico",
+    location: "Cusco, Valle Sagrado y ciudadela inca",
+    description: "Itinerario completo con traslados, tickets y acompanamiento experto para una visita sin fricciones.",
+    price: "890",
+    href: "#",
   },
   {
-    image:    "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=600&q=80",
-    alt:      "Amazonas",
-    badge:    "Naturaleza",
+    image: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=900&q=80",
+    alt: "Rio en la Amazonia",
+    badge: "Naturaleza",
     category: "naturaleza",
-    capacity: "máx. 10",
-    duration: "4 días",
-    name:     "Expedición Amazonas Salvaje",
-    location: "Iquitos, Reserva Nacional Pacaya-Samiria",
-    price:    "1,200",
-    href:     "#",
+    groupSize: "Max. 10 personas",
+    duration: "4 dias",
+    name: "Amazonia Profunda",
+    location: "Iquitos y Reserva Pacaya-Samiria",
+    description: "Navegacion, caminatas de interpretacion y avistamiento de fauna con enfoque responsable.",
+    price: "1,200",
+    href: "#",
   },
   {
-    image:    "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80",
-    alt:      "Lago Titicaca",
-    badge:    "Aventura",
+    image: "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=80",
+    alt: "Lago Titicaca y pueblos",
+    badge: "Aventura",
     category: "aventura",
-    capacity: "máx. 15",
-    duration: "2 días",
-    name:     "Lago Titicaca & Islas Flotantes",
-    location: "Puno, Isla de los Uros, Isla Taquile",
-    price:    "480",
-    href:     "#",
+    groupSize: "Max. 15 personas",
+    duration: "2 dias",
+    name: "Titicaca y Comunidades",
+    location: "Puno, Uros y Taquile",
+    description: "Experiencia vivencial con navegacion en altura y contacto cercano con comunidades locales.",
+    price: "480",
+    href: "#",
   },
   {
-    image:    "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80",
-    alt:      "Nazca",
-    badge:    "Historia",
+    image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&q=80",
+    alt: "Sobrevuelo lineas de Nazca",
+    badge: "Historia",
     category: "historia",
-    capacity: "máx. 6",
+    groupSize: "Max. 6 personas",
     duration: "6 horas",
-    name:     "Sobrevuelo Líneas de Nazca",
-    location: "Nazca, Ica — Patrimonio UNESCO",
-    price:    "320",
-    href:     "#",
+    name: "Nazca Aerea",
+    location: "Nazca e Ica",
+    description: "Vuelo panoramico y apoyo logistico para una jornada precisa, segura y bien coordinada.",
+    price: "320",
+    href: "#",
   },
   {
-    image:    "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80",
-    alt:      "Gastronomía Lima",
-    badge:    "Gastronomía",
+    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=80",
+    alt: "Mercados y cocina en Lima",
+    badge: "Gastronomia",
     category: "gastronomia",
-    capacity: "máx. 10",
+    groupSize: "Max. 10 personas",
     duration: "5 horas",
-    name:     "Lima Gourmet & Mercados",
-    location: "Miraflores, Barranco, Mercado Surquillo",
-    price:    "195",
-    href:     "#",
+    name: "Lima Gourmet",
+    location: "Miraflores, Barranco y mercados tradicionales",
+    description: "Sabores locales, cocina guiada y maridajes en una ruta enfocada en producto peruano.",
+    price: "195",
+    href: "#",
   },
 ];
-
-// SVG reutilizables
-const iconPeople = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
-const iconClock  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
-const iconPin    = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
-const iconArrow  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
 ---
 
-<section class="tours-section">
+<section class="tours" id="tours" aria-labelledby="tours-heading">
   <div class="container">
-
-    <!-- Header -->
-    <header class="tours-section__header">
-      <p class="tours-section__eyebrow">✦ Destinos destacados</p>
-      <h2 class="tours-section__title">
-        Descubre nuestros <em>tours</em>
-      </h2>
-      <p class="tours-section__subtitle">
-        Experiencias únicas diseñadas para cada tipo de viajero.
-        Explora, vive y crea recuerdos que duran toda la vida.
+    <header class="tours__header">
+      <p class="tours__eyebrow">Selecciones destacadas</p>
+      <h2 class="tours__title" id="tours-heading">Rutas disenadas para cada tipo de viajero</h2>
+      <p class="tours__subtitle">
+        Descubre experiencias curadas en Peru con itinerarios claros, grupos pequenos y soporte
+        experto desde la reserva hasta el regreso.
       </p>
     </header>
 
-    <!-- Grid -->
-    <div class="tours-section__grid">
-      {tours.map((tour, i) => (
-        <article class="tour-card" style={`animation-delay: ${0.05 + i * 0.07}s`}>
-
-          <!-- Imagen -->
-          <div class="tour-card__media">
-            <img
-              class="tour-card__img"
-              src={tour.image}
-              alt={tour.alt}
-              loading="lazy"
-            />
-            <span class={`tour-card__badge tour-card__badge--${tour.category}`}>
-              {tour.badge}
-            </span>
-            <div class="tour-card__meta-bar">
-              <span class="tour-card__meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                {tour.capacity}
-              </span>
-              <span class="tour-card__meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                {tour.duration}
-              </span>
+    <div class="tours__grid" role="list">
+      {tours.map((tour, index) => (
+        <article class="tour-card" role="listitem" style={`--delay:${index * 70}ms;`}>
+          <a href={tour.href} class="tour-card__media-link" aria-label={`Ver detalles de ${tour.name}`}>
+            <div class="tour-card__media">
+              <img class="tour-card__img" src={tour.image} alt={tour.alt} loading="lazy" decoding="async" />
+              <span class={`tour-card__badge tour-card__badge--${tour.category}`}>{tour.badge}</span>
+              <div class="tour-card__meta">
+                <span class="tour-card__meta-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  {tour.groupSize}
+                </span>
+                <span class="tour-card__meta-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  {tour.duration}
+                </span>
+              </div>
             </div>
-          </div>
+          </a>
 
-          <!-- Cuerpo -->
           <div class="tour-card__body">
-            <h3 class="tour-card__name">{tour.name}</h3>
+            <h3 class="tour-card__title">
+              <a href={tour.href}>{tour.name}</a>
+            </h3>
             <p class="tour-card__location">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
               {tour.location}
             </p>
+            <p class="tour-card__description">{tour.description}</p>
           </div>
 
-          <!-- Footer -->
-          <div class="tour-card__footer">
+          <footer class="tour-card__footer">
             <div class="tour-card__pricing">
               <span class="tour-card__price-label">Desde</span>
-              <span class="tour-card__price">
-                <sup>$</sup>{tour.price}
-              </span>
+              <p class="tour-card__price"><sup>$</sup>{tour.price}</p>
             </div>
-            <a href={tour.href} class="tour-card__cta" aria-label={`Explorar ${tour.name}`}>
-              Explorar
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </div>
 
+            <a href={tour.href} class="tour-card__cta" aria-label={`Reservar ${tour.name}`}>
+              Reservar
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </footer>
         </article>
       ))}
     </div>
-
   </div>
 </section>
 
 <style lang="scss">
-  @use '../styles/abstract/variables' as *;
-  @use '../styles/abstract/mixins'   as *;
+  @use "sass:color";
+  @use "../styles/abstract/_variables" as *;
+  @use "../styles/abstract/_mixins" as *;
 
-  // ── Tokens locales ─────────────────────────────────────────────────────────
-  // Colores propios de esta sección que no están en _variables.scss global
-  $accent:          #E87B3A;
-  $accent-dark:     #C4611E;
-  $accent-light:    #FFF0E6;
-  $text-dark:       #0f1923;
-  $text-mid:        #4a5568;
-  $text-light:      #8a96a3;
-  $bg-section:      #f7f4f0;
-  $radius-card:     18px;
-  $shadow-md:       0 8px 32px rgba(0, 0, 0, 0.10);
-  $shadow-lg:       0 20px 48px rgba(0, 0, 0, 0.16);
+  $surface-0: #f8f5f1;
+  $surface-1: #ffffff;
+  $text-strong: #131b25;
+  $text-body: #566170;
+  $text-soft: #7a8695;
+  $accent: #e87b3a;
+  $accent-soft: #fef0e6;
+  $border-soft: rgba(19, 27, 37, 0.1);
 
-  // Colores de badge por categoría
   $badge-colors: (
-    "aventura":    #E8583A,
-    "cultural":    #5b7cfa,
-    "naturaleza":  #38a169,
-    "gastronomia": #d69e2e,
-    "relax":       #805ad5,
-    "historia":    #2b6cb0,
+    "aventura": #d95f36,
+    "cultural": #2f6db8,
+    "naturaleza": #2b8f57,
+    "gastronomia": #c68b20,
+    "historia": #7a56c4,
   );
 
-  // ─────────────────────────────────────────────────────────────────────────
-  // Tours Section
-  // ─────────────────────────────────────────────────────────────────────────
-  .tours-section {
-    background-color: $bg-section;
-    padding-block: 3.5rem 4.5rem;
+  .tours {
+    position: relative;
+    padding-block: 4rem 5rem;
+    background: radial-gradient(circle at 8% 10%, rgba($accent, 0.1), transparent 45%),
+      radial-gradient(circle at 96% 88%, rgba($accent, 0.08), transparent 52%),
+      $surface-0;
 
-    @include md { padding-block: 4.5rem 5.5rem; }
+    @include md {
+      padding-block: 5rem 6rem;
+    }
 
-    // ── Header ────────────────────────────────────────────────────────────
     &__header {
       text-align: center;
-      margin-bottom: 3rem;
+      max-width: 48rem;
+      margin-inline: auto;
+      margin-bottom: 2.75rem;
     }
 
     &__eyebrow {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
       font-size: 0.72rem;
       font-weight: $font-weight-bold;
-      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: $accent;
-      margin-bottom: 0.625rem;
-    }
+      letter-spacing: 0.15em;
+      color: color.adjust($accent, $lightness: -8%);
 
-    &__title {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: $font-weight-bold;
-      line-height: 1.1;
-      color: $text-dark;
-      margin-bottom: 0.875rem;
-
-      em {
-        font-style: italic;
-        color: $accent;
+      &::before,
+      &::after {
+        content: "";
+        width: 1.5rem;
+        height: 2px;
+        background: rgba($accent, 0.45);
+        border-radius: 2px;
       }
     }
 
-    &__subtitle {
-      font-size: 0.92rem;
-      color: $text-mid;
-      max-width: 480px;
-      margin-inline: auto;
-      line-height: 1.6;
+    &__title {
+      margin: 0 0 0.8rem;
+      color: $text-strong;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-size: clamp(1.85rem, 3vw, 2.85rem);
+      text-wrap: balance;
     }
 
-    // ── Grid ──────────────────────────────────────────────────────────────
+    &__subtitle {
+      margin: 0;
+      color: $text-body;
+      line-height: 1.72;
+      font-size: 0.98rem;
+      text-wrap: pretty;
+    }
+
     &__grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.75rem;
+      gap: 1.35rem;
 
-      @include sm  { grid-template-columns: repeat(2, 1fr); }
-      @include lg  { grid-template-columns: repeat(3, 1fr); }
+      @include sm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @include lg {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
     }
   }
 
-  // ─────────────────────────────────────────────────────────────────────────
-  // Tour Card
-  // ─────────────────────────────────────────────────────────────────────────
   .tour-card {
-    background-color: $color-white;
-    border-radius: $radius-card;
-    overflow: hidden;
-    box-shadow: $shadow-md;
     display: flex;
     flex-direction: column;
-    cursor: pointer;
-
-    // Animación de entrada escalonada
+    min-height: 100%;
+    background: $surface-1;
+    border: 1px solid $border-soft;
+    border-radius: 1rem;
+    overflow: clip;
     opacity: 0;
-    animation: fade-up 0.5s ease forwards;
+    transform: translateY(18px);
+    animation: card-in 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 
     &:hover {
-      transform: translateY(-6px);
-      box-shadow: $shadow-lg;
+      transform: translateY(-4px);
+      border-color: rgba($accent, 0.28);
+      box-shadow: 0 18px 34px rgba(10, 18, 26, 0.13);
     }
 
-    // ── Media ─────────────────────────────────────────────────────────────
+    &:focus-within {
+      border-color: rgba($accent, 0.6);
+      box-shadow: 0 0 0 3px rgba($accent, 0.2);
+    }
+
+    &__media-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      outline: none;
+
+      &:focus-visible {
+        box-shadow: inset 0 0 0 3px rgba($accent, 0.38);
+      }
+    }
+
     &__media {
       position: relative;
-      height: 210px;
+      aspect-ratio: 16 / 10;
       overflow: hidden;
 
-      // Gradiente oscuro inferior
       &::after {
-        content: '';
+        content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(to top, rgba(15, 25, 35, 0.55) 0%, transparent 55%);
-        pointer-events: none;
+        background: linear-gradient(to top, rgba(6, 12, 18, 0.68) 0%, rgba(6, 12, 18, 0.16) 55%, transparent 100%);
       }
     }
 
@@ -293,172 +316,212 @@ const iconArrow  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 
       .tour-card:hover & {
-        transform: scale(1.06);
+        transform: scale(1.07);
       }
     }
 
-    // ── Badge ─────────────────────────────────────────────────────────────
     &__badge {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 0.85rem;
+      right: 0.85rem;
       z-index: 2;
-      font-size: 0.68rem;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.66rem;
       font-weight: $font-weight-bold;
-      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 100px;
-      color: $color-white;
+      letter-spacing: 0.11em;
+      border-radius: 999px;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
 
-      // Genera una clase por categoría desde el mapa
-      @each $cat, $color in $badge-colors {
-        &--#{$cat} { background-color: $color; }
+      @each $name, $value in $badge-colors {
+        &--#{$name} {
+          background: $value;
+        }
       }
     }
 
-    // ── Meta bar (sobre la imagen) ─────────────────────────────────────────
-    &__meta-bar {
+    &__meta {
       position: absolute;
-      bottom: 0;
       left: 0;
       right: 0;
+      bottom: 0;
       z-index: 2;
       display: flex;
-      gap: 1rem;
-      padding: 0.625rem 1rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.75rem;
     }
 
     &__meta-item {
-      @include flex-center;
-      gap: 5px;
-      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 1.65rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 0.69rem;
       font-weight: $font-weight-semibold;
-      color: $color-white;
-      white-space: nowrap;
+      backdrop-filter: blur(2px);
 
       svg {
-        width: 13px;
-        height: 13px;
-        opacity: 0.85;
+        width: 0.8rem;
+        height: 0.8rem;
         flex-shrink: 0;
       }
     }
 
-    // ── Body ──────────────────────────────────────────────────────────────
     &__body {
-      padding: 1.25rem 1.25rem 0;
-      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.65rem;
+      padding: 1rem 1rem 0.9rem;
+      flex: 1;
     }
 
-    &__name {
-      font-size: 1.12rem;
-      font-weight: $font-weight-bold;
-      line-height: 1.25;
-      color: $text-dark;
+    &__title {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.3;
+      color: $text-strong;
+      letter-spacing: -0.01em;
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        outline: none;
+
+        &:focus-visible {
+          border-radius: 0.45rem;
+          box-shadow: 0 0 0 3px rgba($accent, 0.25);
+        }
+      }
     }
 
     &__location {
-      @include flex-center;
+      margin: 0;
+      display: inline-flex;
+      gap: 0.35rem;
       align-items: flex-start;
-      gap: 5px;
-      font-size: 0.78rem;
-      color: $text-light;
-      line-height: 1.4;
-      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: $text-soft;
 
       svg {
-        width: 12px;
-        height: 12px;
+        width: 0.82rem;
+        height: 0.82rem;
+        margin-top: 0.12rem;
         flex-shrink: 0;
-        margin-top: 2px;
       }
     }
 
-    // ── Footer ────────────────────────────────────────────────────────────
+    &__description {
+      margin: 0;
+      color: $text-body;
+      line-height: 1.65;
+      font-size: 0.88rem;
+      text-wrap: pretty;
+    }
+
     &__footer {
-      @include flex-center-between;
-      padding: 1rem 1.25rem 1.25rem;
-      margin-top: auto;
-      border-top: 1px solid #f0ece8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-top: 1px solid rgba(10, 18, 26, 0.08);
+      padding: 0.9rem 1rem 1rem;
     }
 
     &__pricing {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 0.08rem;
     }
 
     &__price-label {
-      font-size: 0.66rem;
-      font-weight: $font-weight-bold;
-      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: $text-light;
-      line-height: 1;
+      letter-spacing: 0.1em;
+      font-size: 0.63rem;
+      font-weight: $font-weight-bold;
+      color: $text-soft;
     }
 
     &__price {
-      font-size: 1.5rem;
+      margin: 0;
+      color: color.adjust($accent, $lightness: -8%);
+      font-size: 1.45rem;
       font-weight: $font-weight-bold;
-      color: $accent;
       line-height: 1;
 
       sup {
-        font-size: 0.75rem;
-        font-weight: $font-weight-bold;
-        vertical-align: super;
+        font-size: 0.72rem;
+        top: -0.3em;
+        position: relative;
       }
     }
 
-    // ── CTA button ────────────────────────────────────────────────────────
     &__cta {
-      @include flex-center;
-      gap: 6px;
-      padding: 0.625rem 1.25rem;
-      background-color: $accent;
-      color: $color-white;
-      font-size: 0.8rem;
-      font-weight: $font-weight-bold;
-      letter-spacing: 0.04em;
-      border-radius: 100px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
       text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: $transition-fast;
+      font-size: 0.76rem;
+      font-weight: $font-weight-bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: color.adjust($accent, $lightness: -20%);
+      background: $accent-soft;
+      border: 1px solid rgba($accent, 0.35);
+      transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
 
       svg {
-        width: 14px;
-        height: 14px;
-        transition: transform 0.2s ease;
+        width: 0.9rem;
+        height: 0.9rem;
+        transition: transform 200ms ease;
       }
 
-      &:hover {
-        background-color: $accent-dark;
-        transform: scale(1.04);
+      &:hover,
+      &:focus-visible {
+        background: $accent;
+        color: #fff;
+        transform: translateY(-1px);
+      }
 
-        svg { transform: translateX(3px); }
+      &:hover svg,
+      &:focus-visible svg {
+        transform: translateX(2px);
+      }
+
+      &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba($accent, 0.3);
       }
     }
   }
 
-  // ─────────────────────────────────────────────────────────────────────────
-  // Animación de entrada
-  // ─────────────────────────────────────────────────────────────────────────
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
+  @keyframes card-in {
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tour-card,
+    .tour-card * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
   }
 </style>
