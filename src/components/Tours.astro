@@ -1,0 +1,464 @@
+---
+interface Tour {
+  image:    string;
+  alt:      string;
+  badge:    string;
+  category: string;
+  capacity: string;
+  duration: string;
+  name:     string;
+  location: string;
+  price:    string;
+  href:     string;
+}
+
+const tours: Tour[] = [
+  {
+    image:    "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=600&q=80",
+    alt:      "Lima City Tour",
+    badge:    "Cultural",
+    category: "cultural",
+    capacity: "máx. 12",
+    duration: "4 horas",
+    name:     "Lima City & Tour Full Day",
+    location: "Centro Histórico, Museo del Banco Central de Reserva",
+    price:    "550",
+    href:     "#",
+  },
+  {
+    image:    "https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80",
+    alt:      "Machu Picchu",
+    badge:    "Historia",
+    category: "historia",
+    capacity: "máx. 8",
+    duration: "2 días",
+    name:     "Machu Picchu Clásico",
+    location: "Cusco, Aguas Calientes, Ciudadela Inca",
+    price:    "890",
+    href:     "#",
+  },
+  {
+    image:    "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=600&q=80",
+    alt:      "Amazonas",
+    badge:    "Naturaleza",
+    category: "naturaleza",
+    capacity: "máx. 10",
+    duration: "4 días",
+    name:     "Expedición Amazonas Salvaje",
+    location: "Iquitos, Reserva Nacional Pacaya-Samiria",
+    price:    "1,200",
+    href:     "#",
+  },
+  {
+    image:    "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80",
+    alt:      "Lago Titicaca",
+    badge:    "Aventura",
+    category: "aventura",
+    capacity: "máx. 15",
+    duration: "2 días",
+    name:     "Lago Titicaca & Islas Flotantes",
+    location: "Puno, Isla de los Uros, Isla Taquile",
+    price:    "480",
+    href:     "#",
+  },
+  {
+    image:    "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80",
+    alt:      "Nazca",
+    badge:    "Historia",
+    category: "historia",
+    capacity: "máx. 6",
+    duration: "6 horas",
+    name:     "Sobrevuelo Líneas de Nazca",
+    location: "Nazca, Ica — Patrimonio UNESCO",
+    price:    "320",
+    href:     "#",
+  },
+  {
+    image:    "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80",
+    alt:      "Gastronomía Lima",
+    badge:    "Gastronomía",
+    category: "gastronomia",
+    capacity: "máx. 10",
+    duration: "5 horas",
+    name:     "Lima Gourmet & Mercados",
+    location: "Miraflores, Barranco, Mercado Surquillo",
+    price:    "195",
+    href:     "#",
+  },
+];
+
+// SVG reutilizables
+const iconPeople = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
+const iconClock  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+const iconPin    = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+const iconArrow  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+---
+
+<section class="tours-section">
+  <div class="container">
+
+    <!-- Header -->
+    <header class="tours-section__header">
+      <p class="tours-section__eyebrow">✦ Destinos destacados</p>
+      <h2 class="tours-section__title">
+        Descubre nuestros <em>tours</em>
+      </h2>
+      <p class="tours-section__subtitle">
+        Experiencias únicas diseñadas para cada tipo de viajero.
+        Explora, vive y crea recuerdos que duran toda la vida.
+      </p>
+    </header>
+
+    <!-- Grid -->
+    <div class="tours-section__grid">
+      {tours.map((tour, i) => (
+        <article class="tour-card" style={`animation-delay: ${0.05 + i * 0.07}s`}>
+
+          <!-- Imagen -->
+          <div class="tour-card__media">
+            <img
+              class="tour-card__img"
+              src={tour.image}
+              alt={tour.alt}
+              loading="lazy"
+            />
+            <span class={`tour-card__badge tour-card__badge--${tour.category}`}>
+              {tour.badge}
+            </span>
+            <div class="tour-card__meta-bar">
+              <span class="tour-card__meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                {tour.capacity}
+              </span>
+              <span class="tour-card__meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                {tour.duration}
+              </span>
+            </div>
+          </div>
+
+          <!-- Cuerpo -->
+          <div class="tour-card__body">
+            <h3 class="tour-card__name">{tour.name}</h3>
+            <p class="tour-card__location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              {tour.location}
+            </p>
+          </div>
+
+          <!-- Footer -->
+          <div class="tour-card__footer">
+            <div class="tour-card__pricing">
+              <span class="tour-card__price-label">Desde</span>
+              <span class="tour-card__price">
+                <sup>$</sup>{tour.price}
+              </span>
+            </div>
+            <a href={tour.href} class="tour-card__cta" aria-label={`Explorar ${tour.name}`}>
+              Explorar
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/abstract/variables' as *;
+  @use '../styles/abstract/mixins'   as *;
+
+  // ── Tokens locales ─────────────────────────────────────────────────────────
+  // Colores propios de esta sección que no están en _variables.scss global
+  $accent:          #E87B3A;
+  $accent-dark:     #C4611E;
+  $accent-light:    #FFF0E6;
+  $text-dark:       #0f1923;
+  $text-mid:        #4a5568;
+  $text-light:      #8a96a3;
+  $bg-section:      #f7f4f0;
+  $radius-card:     18px;
+  $shadow-md:       0 8px 32px rgba(0, 0, 0, 0.10);
+  $shadow-lg:       0 20px 48px rgba(0, 0, 0, 0.16);
+
+  // Colores de badge por categoría
+  $badge-colors: (
+    "aventura":    #E8583A,
+    "cultural":    #5b7cfa,
+    "naturaleza":  #38a169,
+    "gastronomia": #d69e2e,
+    "relax":       #805ad5,
+    "historia":    #2b6cb0,
+  );
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // Tours Section
+  // ─────────────────────────────────────────────────────────────────────────
+  .tours-section {
+    background-color: $bg-section;
+    padding-block: 3.5rem 4.5rem;
+
+    @include md { padding-block: 4.5rem 5.5rem; }
+
+    // ── Header ────────────────────────────────────────────────────────────
+    &__header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    &__eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: $font-weight-bold;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: $accent;
+      margin-bottom: 0.625rem;
+    }
+
+    &__title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: $font-weight-bold;
+      line-height: 1.1;
+      color: $text-dark;
+      margin-bottom: 0.875rem;
+
+      em {
+        font-style: italic;
+        color: $accent;
+      }
+    }
+
+    &__subtitle {
+      font-size: 0.92rem;
+      color: $text-mid;
+      max-width: 480px;
+      margin-inline: auto;
+      line-height: 1.6;
+    }
+
+    // ── Grid ──────────────────────────────────────────────────────────────
+    &__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+
+      @include sm  { grid-template-columns: repeat(2, 1fr); }
+      @include lg  { grid-template-columns: repeat(3, 1fr); }
+    }
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // Tour Card
+  // ─────────────────────────────────────────────────────────────────────────
+  .tour-card {
+    background-color: $color-white;
+    border-radius: $radius-card;
+    overflow: hidden;
+    box-shadow: $shadow-md;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+
+    // Animación de entrada escalonada
+    opacity: 0;
+    animation: fade-up 0.5s ease forwards;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: $shadow-lg;
+    }
+
+    // ── Media ─────────────────────────────────────────────────────────────
+    &__media {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+
+      // Gradiente oscuro inferior
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(15, 25, 35, 0.55) 0%, transparent 55%);
+        pointer-events: none;
+      }
+    }
+
+    &__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+
+      .tour-card:hover & {
+        transform: scale(1.06);
+      }
+    }
+
+    // ── Badge ─────────────────────────────────────────────────────────────
+    &__badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      font-size: 0.68rem;
+      font-weight: $font-weight-bold;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      color: $color-white;
+
+      // Genera una clase por categoría desde el mapa
+      @each $cat, $color in $badge-colors {
+        &--#{$cat} { background-color: $color; }
+      }
+    }
+
+    // ── Meta bar (sobre la imagen) ─────────────────────────────────────────
+    &__meta-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      display: flex;
+      gap: 1rem;
+      padding: 0.625rem 1rem;
+    }
+
+    &__meta-item {
+      @include flex-center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: $font-weight-semibold;
+      color: $color-white;
+      white-space: nowrap;
+
+      svg {
+        width: 13px;
+        height: 13px;
+        opacity: 0.85;
+        flex-shrink: 0;
+      }
+    }
+
+    // ── Body ──────────────────────────────────────────────────────────────
+    &__body {
+      padding: 1.25rem 1.25rem 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    &__name {
+      font-size: 1.12rem;
+      font-weight: $font-weight-bold;
+      line-height: 1.25;
+      color: $text-dark;
+    }
+
+    &__location {
+      @include flex-center;
+      align-items: flex-start;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: $text-light;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+
+      svg {
+        width: 12px;
+        height: 12px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+    }
+
+    // ── Footer ────────────────────────────────────────────────────────────
+    &__footer {
+      @include flex-center-between;
+      padding: 1rem 1.25rem 1.25rem;
+      margin-top: auto;
+      border-top: 1px solid #f0ece8;
+    }
+
+    &__pricing {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    &__price-label {
+      font-size: 0.66rem;
+      font-weight: $font-weight-bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: $text-light;
+      line-height: 1;
+    }
+
+    &__price {
+      font-size: 1.5rem;
+      font-weight: $font-weight-bold;
+      color: $accent;
+      line-height: 1;
+
+      sup {
+        font-size: 0.75rem;
+        font-weight: $font-weight-bold;
+        vertical-align: super;
+      }
+    }
+
+    // ── CTA button ────────────────────────────────────────────────────────
+    &__cta {
+      @include flex-center;
+      gap: 6px;
+      padding: 0.625rem 1.25rem;
+      background-color: $accent;
+      color: $color-white;
+      font-size: 0.8rem;
+      font-weight: $font-weight-bold;
+      letter-spacing: 0.04em;
+      border-radius: 100px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: $transition-fast;
+
+      svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.2s ease;
+      }
+
+      &:hover {
+        background-color: $accent-dark;
+        transform: scale(1.04);
+
+        svg { transform: translateX(3px); }
+      }
+    }
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // Animación de entrada
+  // ─────────────────────────────────────────────────────────────────────────
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

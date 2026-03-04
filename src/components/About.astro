@@ -1,0 +1,241 @@
+---
+const cards = [
+  {
+    number: "01",
+    title: "La Agencia",
+    text: "Somos una agencia boutique especializada en viajes a medida. Nuestro equipo de expertos diseña itinerarios únicos adaptados a tus sueños, presupuesto y ritmo de viaje.",
+    href: "#",
+  },
+  {
+    number: "02",
+    title: "Nuestra Visión",
+    text: "Creemos que viajar es la mejor inversión que puedes hacer en ti mismo. Queremos ser el puente entre tu cotidianidad y los destinos que siempre soñaste conocer.",
+    href: "#",
+  },
+  {
+    number: "03",
+    title: "Nuestra Misión",
+    text: "Ofrecer experiencias de viaje excepcionales con un servicio transparente, seguro y responsable, promoviendo el turismo sostenible en cada destino que visitamos.",
+    href: "#",
+  },
+  {
+    number: "04",
+    title: "Nuestro Proceso",
+    text: "Cuéntanos tu destino soñado, nosotros hacemos el resto. Planificamos vuelos, hospedaje, actividades y traslados para que solo te preocupes por disfrutar.",
+    href: "#",
+  },
+];
+---
+
+<section class="about">
+  <div class="container">
+
+    <!-- Header -->
+    <header class="about__header">
+      <p class="about__eyebrow">Quiénes somos</p>
+      <h2 class="about__title">
+        Sobre <em>Horizonte Viajes</em>
+      </h2>
+      <p class="about__description">
+        En Horizonte Viajes transformamos cada destino en una experiencia
+        inolvidable. Llevamos más de 15 años conectando viajeros con los
+        rincones más fascinantes del mundo, con atención personalizada y
+        paquetes a tu medida.
+      </p>
+    </header>
+
+    <!-- Grid de cards -->
+    <div class="about__grid">
+      {cards.map((card) => (
+        <article class="about-card">
+          <span class="about-card__number">{card.number}</span>
+          <div class="about-card__body">
+            <h3 class="about-card__title">{card.title}</h3>
+            <p class="about-card__text">{card.text}</p>
+            <a href={card.href} class="about-card__link" aria-label={`Leer más sobre ${card.title}`}>
+              Leer más
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/abstract/variables' as *;
+  @use '../styles/abstract/mixins' as *;
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // About section
+  // ─────────────────────────────────────────────────────────────────────────
+  .about {
+    padding-block: 4rem 4.5rem;
+
+    @include md {
+      padding-block: 5rem 5.5rem;
+    }
+
+    // ── Header ────────────────────────────────────────────────────────────
+    &__header {
+      text-align: center;
+      max-width: 680px;
+      margin-inline: auto;
+      margin-bottom: 3.5rem;
+    }
+
+    &__eyebrow {
+      @include eyebrow;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    &__title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: $font-weight-bold;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: #1a1d23;
+      margin-bottom: 1.25rem;
+
+      // Palabra con acento primario
+      em {
+        font-style: normal;
+        color: $color-primary;
+      }
+    }
+
+    &__description {
+      font-size: $font-size-base;
+      color: $color-text-muted;
+      line-height: 1.75;
+    }
+
+    // ── Grid ──────────────────────────────────────────────────────────────
+    &__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+
+      @include sm {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include lg {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+      }
+    }
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // About Card
+  // ─────────────────────────────────────────────────────────────────────────
+  .about-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem;
+    border-radius: 12px;
+    border: 1px solid #f0ece8;
+    background-color: #fff;
+    transition: $transition-base;
+    position: relative;
+    overflow: hidden;
+
+    // Línea de acento superior al hover
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: $color-primary;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover {
+      border-color: rgba($color-primary, 0.2);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+      transform: translateY(-3px);
+
+      &::before {
+        transform: scaleX(1);
+      }
+    }
+
+    // ── Número ────────────────────────────────────────────────────────────
+    &__number {
+      font-size: 2.75rem;
+      font-weight: $font-weight-bold;
+      line-height: 1;
+      color: rgba($color-primary, 0.15);
+      letter-spacing: -0.03em;
+      transition: color 0.3s ease;
+
+      .about-card:hover & {
+        color: rgba($color-primary, 0.35);
+      }
+    }
+
+    // ── Cuerpo ────────────────────────────────────────────────────────────
+    &__body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      flex: 1;
+    }
+
+    &__title {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1a1d23;
+    }
+
+    &__text {
+      font-size: $font-size-sm;
+      color: $color-text-muted;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    // ── Link ──────────────────────────────────────────────────────────────
+    &__link {
+      @include flex-center;
+      gap: 0.375rem;
+      width: fit-content;
+      font-size: 0.78rem;
+      font-weight: $font-weight-bold;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: $color-primary;
+      text-decoration: none;
+      margin-top: 0.5rem;
+      transition: $transition-fast;
+
+      svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+      }
+
+      &:hover {
+        opacity: 0.75;
+
+        svg {
+          transform: translateX(4px);
+        }
+      }
+    }
+  }
+</style>

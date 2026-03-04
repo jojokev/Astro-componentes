@@ -1,9 +1,19 @@
 ---
-import Layout from "../layouts/layout.astro";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Tours from "../components/Tours.astro";
+import Comentarios from "../components/Comentarios.astro";
 
 ---
 
 <Layout title="Home">
-	<a href="/tour" class="px-4 py-2 bg-zinc-300 rounded-md text-primary">Tour</a>
-	<h1 class="text-xl p-4">Astro</h1>
+  <Header />
+  <Hero />
+  <Tours />
+  <About />
+  <Tours />
+  <Comentarios />
 </Layout>
+
